@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player Home — Tavern Claim Prices</title>
+<style>
+  :root{
+    --paper:#ece0c6; --paper2:#e3d4b4; --ink:#3a2c1b; --ink-soft:#6b573c;
+    --rule:#b9a47e;
+    /* region identities */
+    --alankh:#bd7f2e;   --alankh-bg:#f1e0c0;   --alankh-bg2:#ecd8b2;
+    --aestrin:#3a6f86;  --aestrin-bg:#dde7ee;   --aestrin-bg2:#d2dfe9;
+    --isles:#487b3c;    --isles-bg:#dde9cf;     --isles-bg2:#d2e2c2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(120% 80% at 50% -10%, #f3e8cf 0%, transparent 60%),
+      repeating-linear-gradient(0deg,#0000 0 28px,#0000000a 28px 29px),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    padding:48px 20px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:820px;margin:0 auto}
+  header{text-align:center;margin-bottom:30px}
+  .eyebrow{
+    font-variant:small-caps;letter-spacing:.32em;text-transform:lowercase;
+    font-size:13px;color:var(--ink-soft);margin:0 0 8px
+  }
+  h1{
+    font-size:42px;line-height:1.05;margin:0;font-weight:600;letter-spacing:.01em;
+  }
+  h1 .amp{color:var(--alankh)}
+  .sub{margin:12px 0 0;font-style:italic;color:var(--ink-soft);font-size:15px}
+  .rule{
+    height:0;border:0;border-top:1.5px solid var(--rule);
+    max-width:160px;margin:22px auto 0;position:relative;
+  }
+  .rule::after{
+    content:"⚓";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);
+    background:var(--paper);padding:0 10px;color:var(--ink-soft);font-size:15px
+  }
+
+  .region{margin:34px 0 0;border:1.5px solid var(--rule);border-radius:3px;overflow:hidden;
+    box-shadow:0 1px 0 #fff6 inset, 0 6px 18px #0000000f}
+  .region-head{
+    display:flex;align-items:baseline;gap:12px;padding:11px 18px;color:#fff;
+  }
+  .region-head h2{margin:0;font-size:21px;font-weight:600;letter-spacing:.02em}
+  .region-head .tag{font-size:12.5px;font-variant:small-caps;letter-spacing:.16em;opacity:.9}
+  .r-alankh .region-head{background:var(--alankh)}
+  .r-aestrin .region-head{background:var(--aestrin)}
+  .r-isles  .region-head{background:var(--isles)}
+
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  thead th{
+    text-align:left;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;padding:9px 18px;border-bottom:1px solid var(--rule);
+    background:#0000000a
+  }
+  thead th.cost{text-align:right}
+  tbody td{padding:10px 18px;border-bottom:1px solid #00000012}
+  tbody tr:last-child td{border-bottom:0}
+  .name{font-weight:600;white-space:nowrap}
+  .size{color:var(--ink-soft);font-size:14px}
+  .cost{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+  .cost .g{color:var(--ink-soft);font-weight:400;font-size:12.5px;margin-left:2px}
+
+  .r-alankh tbody tr:nth-child(odd){background:var(--alankh-bg)}
+  .r-alankh tbody tr:nth-child(even){background:var(--alankh-bg2)}
+  .r-aestrin tbody tr:nth-child(odd){background:var(--aestrin-bg)}
+  .r-aestrin tbody tr:nth-child(even){background:var(--aestrin-bg2)}
+  .r-isles tbody tr:nth-child(odd){background:var(--isles-bg)}
+  .r-isles tbody tr:nth-child(even){background:var(--isles-bg2)}
+
+  footer{margin:34px 4px 0;display:flex;justify-content:space-between;align-items:center;
+    color:var(--ink-soft);font-size:12.5px;flex-wrap:wrap;gap:8px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:12px;height:12px;border-radius:2px;border:1px solid #0003}
+  .d-alankh{background:var(--alankh)} .d-aestrin{background:var(--aestrin)} .d-isles{background:var(--isles)}
+
+  @media (max-width:520px){
+    h1{font-size:32px} body{padding:30px 12px 48px}
+    .size{font-size:13px}
+  }
+  @media print{ body{background:#fff} .region{box-shadow:none} }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <p class="eyebrow">Sailwind · harbourmaster's ledger</p>
+    <h1>Player Home <span class="amp">·</span> Tavern Deeds</h1>
+    <p class="sub">Posted prices to claim an inn as your own — by region, cheapest berth first.</p>
+    <hr class="rule">
+  </header>
+
+  <!-- AL'ANKH -->
+  <section class="region r-alankh">
+    <div class="region-head"><h2>Al'Ankh</h2><span class="tag">desert ports</span></div>
+    <table>
+      <thead><tr><th>Tavern</th><th>Building</th><th class="cost">Deed</th></tr></thead>
+      <tbody>
+        <tr><td class="name">Al'Nilem</td><td class="size">Small Al'Ankh Building</td><td class="cost">30<span class="g">g</span></td></tr>
+        <tr><td class="name">Neverdin</td><td class="size">Small Al'Ankh Building</td><td class="cost">30<span class="g">g</span></td></tr>
+        <tr><td class="name">Oasis</td><td class="size">Small Al'Ankh Building</td><td class="cost">30<span class="g">g</span></td></tr>
+        <tr><td class="name">Old Ankh Town</td><td class="size">Large Al'Ankh Building with View</td><td class="cost">120<span class="g">g</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- AESTRIN -->
+  <section class="region r-aestrin">
+    <div class="region-head"><h2>Aestrin</h2><span class="tag">stone harbours</span></div>
+    <table>
+      <thead><tr><th>Tavern</th><th>Building</th><th class="cost">Deed</th></tr></thead>
+      <tbody>
+        <tr><td class="name">Eastwind</td><td class="size">Small Aestrin Building</td><td class="cost">40<span class="g">g</span></td></tr>
+        <tr><td class="name">Siren Song</td><td class="size">Medium Aestrin Building</td><td class="cost">75<span class="g">g</span></td></tr>
+        <tr><td class="name">Fey Valley</td><td class="size">Medium Aestrin Building</td><td class="cost">75<span class="g">g</span></td></tr>
+        <tr><td class="name">Chronos</td><td class="size">Medium Aestrin Building</td><td class="cost">75<span class="g">g</span></td></tr>
+        <tr><td class="name">Fort Aestrin</td><td class="size">Large Aestrin Building</td><td class="cost">100<span class="g">g</span></td></tr>
+        <tr><td class="name">Mount Malefic</td><td class="size">Large Aestrin Building with Balcony</td><td class="cost">150<span class="g">g</span></td></tr>
+        <tr><td class="name">Happy Bay</td><td class="size">Large Aestrin Building with Balcony</td><td class="cost">150<span class="g">g</span></td></tr>
+        <tr><td class="name">Firefly Grotto</td><td class="size">Large Aestrin Building with Balcony</td><td class="cost">150<span class="g">g</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- EMERALD ISLES -->
+  <section class="region r-isles">
+    <div class="region-head"><h2>Emerald Isles</h2><span class="tag">island huts</span></div>
+    <table>
+      <thead><tr><th>Tavern</th><th>Building</th><th class="cost">Deed</th></tr></thead>
+      <tbody>
+        <tr><td class="name">Dragon Cliffs</td><td class="size">Small Island Hut with Covered Deck</td><td class="cost">50<span class="g">g</span></td></tr>
+        <tr><td class="name">Dead Cove</td><td class="size">Large Island Hut with Outdoor Deck</td><td class="cost">75<span class="g">g</span></td></tr>
+        <tr><td class="name">Turtle Island</td><td class="size">Large Island Hut with Outdoor Deck</td><td class="cost">75<span class="g">g</span></td></tr>
+        <tr><td class="name">Crab Beach</td><td class="size">Large Island Hut with Covered Deck</td><td class="cost">80<span class="g">g</span></td></tr>
+        <tr><td class="name">Sage Hills</td><td class="size">Large Island Hut with Covered Deck</td><td class="cost">80<span class="g">g</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <div class="legend">
+      <span><i class="dot d-alankh"></i>Al'Ankh</span>
+      <span><i class="dot d-aestrin"></i>Aestrin</span>
+      <span><i class="dot d-isles"></i>Emerald Isles</span>
+    </div>
+    <div>17 claimable taverns · Gold Rock City &amp; New Port excluded</div>
+  </footer>
+</div>
+</body>
+</html>
